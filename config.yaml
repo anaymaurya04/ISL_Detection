@@ -1,0 +1,80 @@
+# ISL Detection Configuration
+
+# Camera settings
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  flip: true
+
+# MediaPipe settings
+mediapipe:
+  model_complexity: 0
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+# Model settings
+model:
+  path: "model.h5"
+  input_dim: 42
+  num_classes: 35
+
+# Detection settings
+detection:
+  confidence_threshold: 0.6
+  smoothing_window: 5
+  show_fps: true
+  show_landmarks: true
+
+# Label mapping (verified order)
+# Index 0-8: digits 1-9
+# Index 9-34: letters A-Z
+labels:
+  - "1"
+  - "2"
+  - "3"
+  - "4"
+  - "5"
+  - "6"
+  - "7"
+  - "8"
+  - "9"
+  - "A"
+  - "B"
+  - "C"
+  - "D"
+  - "E"
+  - "F"
+  - "G"
+  - "H"
+  - "I"
+  - "J"
+  - "K"
+  - "L"
+  - "M"
+  - "N"
+  - "O"
+  - "P"
+  - "Q"
+  - "R"
+  - "S"
+  - "T"
+  - "U"
+  - "V"
+  - "W"
+  - "X"
+  - "Y"
+  - "Z"
+
+# Dataset settings
+data:
+  csv_path: "keypoint.csv"
+  image_dir: "images/data"
+
+# Output settings
+output:
+  save_screenshots: false
+  screenshot_dir: "screenshots"
+  log_file: "isl_detection.log"
+  log_level: "INFO"

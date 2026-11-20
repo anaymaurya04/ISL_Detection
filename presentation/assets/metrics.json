@@ -1,0 +1,39 @@
+{
+  "rows": 59915,
+  "classes": 35,
+  "min_per_class": 569,
+  "max_per_class": 2400,
+  "mean_per_class": 1711.857142857143,
+  "images": 42745,
+  "test_samples": 11983,
+  "correct": 11973,
+  "errors": 10,
+  "accuracy": 0.9991654844362847,
+  "latency_ms": 0.09283990001131315,
+  "demo": {
+    "A": {
+      "file": "0.jpg",
+      "confidence": 1.0
+    },
+    "B": {
+      "file": "0.jpg",
+      "confidence": 1.0
+    },
+    "C": {
+      "file": "0.jpg",
+      "confidence": 0.9869425296783447
+    },
+    "5": {
+      "file": "0.jpg",
+      "confidence": 1.0
+    },
+    "L": {
+      "file": "0.jpg",
+      "confidence": 1.0
+    },
+    "Y": {
+      "file": "0.jpg",
+      "confidence": 0.9999942779541016
+    }
+  }
+}

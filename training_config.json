@@ -1,0 +1,10 @@
+{
+  "random_seed": 42,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_size": 0.2,
+  "val_size": 0.1,
+  "input_dim": 42,
+  "num_classes": 35,
+  "timestamp": "2026-09-14T18:57:18.209963"
+}

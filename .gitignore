@@ -1,0 +1,19 @@
+# Python virtual environments
+venv/
+venv310/
+.venv/
+
+# Dataset images
+images/
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,91 @@
+{
+  "model_path": "model.h5",
+  "file_size_mb": 10.97772216796875,
+  "format": "Keras HDF5",
+  "groups": [
+    "model_weights",
+    "optimizer_weights"
+  ],
+  "layers": [],
+  "input_shape": null,
+  "output_shape": null,
+  "total_params": 954819,
+  "trainable_params": 0,
+  "weight_tensors": [
+    {
+      "name": "dense_18/dense_18/bias:0",
+      "shape": [
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_18/dense_18/kernel:0",
+      "shape": [
+        42,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_19/dense_19/bias:0",
+      "shape": [
+        632
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_19/dense_19/kernel:0",
+      "shape": [
+        1024,
+        632
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_20/dense_20/bias:0",
+      "shape": [
+        328
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_20/dense_20/kernel:0",
+      "shape": [
+        632,
+        328
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_21/dense_21/bias:0",
+      "shape": [
+        152
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_21/dense_21/kernel:0",
+      "shape": [
+        328,
+        152
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_22/dense_22/bias:0",
+      "shape": [
+        35
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "dense_22/dense_22/kernel:0",
+      "shape": [
+        152,
+        35
+      ],
+      "dtype": "float32"
+    }
+  ]
+}

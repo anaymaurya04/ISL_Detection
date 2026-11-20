@@ -1,0 +1,13 @@
+# ISL Detection - Runtime Dependencies
+# Tested with Python 3.9-3.11 (TensorFlow does not support Python 3.14)
+
+# Core ML/CV dependencies
+tensorflow>=2.10.0,<2.16.0
+mediapipe>=0.10.0,<0.11.0
+opencv-python>=4.8.0,<5.0.0
+numpy>=1.21.0,<1.27.0
+pandas>=1.5.0,<2.3.0
+
+# Note: TensorFlow 2.15+ requires Python 3.9-3.11
+# For Python 3.14, consider using TensorFlow 2.16+ when available
+# or use the h5py-based inspection scripts which work without TensorFlow
