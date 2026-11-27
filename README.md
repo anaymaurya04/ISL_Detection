@@ -265,17 +265,6 @@ python benchmarks/performance.py --model model.h5 --frames 200
 4. **Single/two-hand:** Limited to 2 hands maximum
 5. **Class imbalance:** Some classes have fewer samples than others
 
-## Future Improvements
-
-1. Data augmentation for better generalization
-2. Multi-hand gesture support
-3. Real-time performance optimization
-4. Mobile deployment
-5. Address class imbalance
-
-## License
-
-This project is licensed under the MIT License.
 
 ## Acknowledgments
 
