@@ -94,6 +94,10 @@ class TestModelInputFormat:
         assert input_data.dtype == np.float32
 
 
+@pytest.mark.skipif(
+    not Path("keypoint.csv").exists(),
+    reason="keypoint.csv is not committed; regenerate it with dataset_keypoint_generation.py"
+)
 class TestDatasetValidation:
     """Tests for dataset validation."""
     
@@ -106,7 +110,7 @@ class TestDatasetValidation:
         """CSV should have label + 42 features per row."""
         import csv
         
-        with open("keypoint.csv", "r") as f:
+        with open("keypoint.csv", "r", encoding="utf-8-sig") as f:
             reader = csv.reader(f)
             for i, row in enumerate(reader):
                 if i >= 10:  # Check first 10 rows

@@ -3,17 +3,41 @@ venv/
 venv310/
 .venv/
 
-# Dataset images
+# Dataset images (download with scripts/download_dataset.py)
 images/
 data/
 
-# Python cache
+# Python cache / build output
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
 
 # IDE and OS files
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local scratch
+.agent/
+notes/
+*.log
+
+# Generated datasets and training artifacts
+# Regenerate with dataset_keypoint_generation.py / train_model.py
+keypoint.csv
+keypoint_clean.csv
+model_trained.h5
+
+# Downloaded automatically by isl_detection.py
+hand_landmarker.task
+
+# Presentation and planning artifacts (local only)
+presentation/
