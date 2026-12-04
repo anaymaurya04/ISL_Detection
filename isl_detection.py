@@ -22,6 +22,7 @@ Requirements:
 
 import sys
 import copy
+import time
 import logging
 import argparse
 import urllib.request
@@ -246,6 +247,51 @@ class ISLDetector:
         return detections
 
 
+def open_camera(index: int, width: int, height: int):
+    """
+    Open a camera using every plausible Windows backend and resolution.
+
+    Many laptop cameras only expose frames through DirectShow, and some
+    reject an unsupported width/height by opening but delivering no frames.
+    Returns (capture, backend_name) or (None, None).
+    """
+    backends = [
+        ("MSMF", cv2.CAP_MSMF),
+        ("DirectShow", cv2.CAP_DSHOW),
+        ("Default", cv2.CAP_ANY),
+    ]
+    modes = [(width, height), (None, None)]  # requested resolution, then native
+
+    for backend_name, backend in backends:
+        for req_w, req_h in modes:
+            cap = cv2.VideoCapture(index, backend)
+            if not cap.isOpened():
+                cap.release()
+                continue
+
+            if req_w and req_h:
+                cap.set(cv2.CAP_PROP_FRAME_WIDTH, req_w)
+                cap.set(cv2.CAP_PROP_FRAME_HEIGHT, req_h)
+
+            good = 0
+            for _ in range(8):
+                ok, frame = cap.read()
+                if ok and frame is not None and frame.size:
+                    good += 1
+                    if good >= 3:
+                        break
+                time.sleep(0.05)
+
+            if good >= 3:
+                mode = f"{req_w}x{req_h}" if req_w else "native"
+                logger.info(f"Camera {index} opened via {backend_name} ({mode})")
+                return cap, backend_name
+
+            cap.release()
+
+    return None, None
+
+
 def parse_args():
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
@@ -318,27 +364,40 @@ def main():
         logger.error(f"Failed to initialize detector: {e}")
         return
     
-    # Open camera
-    cap = cv2.VideoCapture(args.camera)
-    if not cap.isOpened():
-        logger.error(f"Could not open camera {args.camera}")
+    # Open camera (tries MSMF, DirectShow and native resolution fallbacks)
+    cap, backend = open_camera(args.camera, args.width, args.height)
+    if cap is None:
+        logger.error(
+            f"Could not get frames from camera {args.camera}. "
+            "Close Zoom/Teams/Camera app, check the camera hotkey (Fn+F9), "
+            "then try again with --camera 1 or reboot."
+        )
         return
-    
-    # Set camera properties
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
-    
-    logger.info("Camera opened successfully")
+
+    logger.info(f"Camera opened successfully via {backend}")
     logger.info("Press ESC to exit, R to reset prediction history")
     
     frame_count = 0
+    consecutive_failures = 0
     
     try:
         while cap.isOpened():
             success, frame = cap.read()
             if not success:
-                logger.warning("Empty frame received")
+                consecutive_failures += 1
+                if consecutive_failures == 1 or consecutive_failures % 30 == 0:
+                    logger.warning(
+                        f"Empty frame received ({consecutive_failures} in a row)"
+                    )
+                if consecutive_failures >= 90:
+                    logger.error(
+                        "Camera stopped delivering frames. Exiting so the "
+                        "problem is visible instead of hanging."
+                    )
+                    break
+                time.sleep(0.02)
                 continue
+            consecutive_failures = 0
             
             # Calculate timestamp
             timestamp_ms = int(frame_count * 33.33)  # ~30fps
